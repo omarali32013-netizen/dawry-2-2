@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>دوري الفصول | فريق 2/2</title>
+</head>
+<body data-page="home">
+<main>
+  <!-- القسم التعريفي + العداد التنازلي -->
+  <section class="hero">
+    <div>
+      <span class="badge"><i class="fa-solid fa-trophy"></i> دوري الفصول — الحصة 4 و 5</span>
+      <h1>فريق فصل 2/2 جاهز للبطولة!</h1>
+      <p>غرفة العمليات الرسمية لفريق <strong>2/2</strong> قبل مواجهات <strong>2/4</strong> و<strong>2/1</strong> و<strong>2/3</strong>. ظبّط التشكيلة على الملعب التفاعلي، اختار الخطة، واختبر تركيزك قبل صفارة البداية.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#pitch-sec"><i class="fa-solid fa-users"></i> التشكيلة والملعب</a>
+        <a class="btn green" href="games.html"><i class="fa-solid fa-futbol"></i> سجل في الهدف والتركيز</a>
+      </div>
+    </div>
+
+    <div class="glass countdown-card">
+      <h3><i class="fa-regular fa-clock"></i> العد التنازلي لضربة البداية</h3>
+      <p class="cd-note">غداً الساعة 9:40 صباحاً (الحصة 4 و 5)</p>
+      <div class="cd-grid" id="cdGrid">
+        <div class="cd-box"><strong id="cdDays">00</strong><span>يوم</span></div>
+        <div class="cd-box"><strong id="cdHours">00</strong><span>ساعة</span></div>
+        <div class="cd-box"><strong id="cdMins">00</strong><span>دقيقة</span></div>
+        <div class="cd-box"><strong id="cdSecs">00</strong><span>ثانية</span></div>
+      </div>
+      <p id="cdStatus" class="tag">استعدوا يا أبطال 2/2!</p>
+    </div>
+  </section>
+
+  <!-- جدول المباريات -->
+  <section class="section" id="matches">
+    <h2><i class="fa-solid fa-calendar-days"></i> مباريات فريق 2/2 غداً</h2>
+    <p class="lead">سجّل النتيجة أول بأول بعد كل ماتش عشان تحسب نقاط الفريق تلقائياً.</p>
+    <div class="matches-grid" id="matchesGrid"></div>
+    <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span class="badge" id="pointsSummary">نقاط 2/2 الحالية: 0 نقطة</span>
+      <button class="btn sm" type="button" id="resetScores"><i class="fa-solid fa-rotate-left"></i> تصفير النتائج</button>
+    </div>
+  </section>
+
+  <!-- الملعب التفاعلي والتشكيلة -->
+  <section class="section" id="pitch-sec">
+    <h2><i class="fa-solid fa-chalkboard-user"></i> الملعب التفاعلي والخطط</h2>
+    <p class="lead">اضغط على أي لاعب في الملعب ثم اضغط على لاعب في الدكة للتبديل فوراً، أو اختر خطة مقترحة لتغيير التمركز.</p>
+
+    <div class="pitch-layout">
+      <div class="glass pitch-wrap">
+        <div class="tactics-bar" id="tacticsBar"></div>
+        <div class="pitch" id="pitch">
+          <div class="box-l"></div>
+          <div class="box-r"></div>
+        </div>
+        <div class="tactic-info" id="tacticInfo"></div>
+      </div>
+
+      <div class="glass bench-panel">
+        <div class="bench-head">
+          <div>
+            <h3><i class="fa-solid fa-chair"></i> دكة البدلاء (<span id="benchCount">0</span>)</h3>
+            <small style="color:var(--muted)">اضغط على لاعب للتبديل مع الأساسي</small>
+          </div>
+          <button class="add-btn" id="toggleAddBtn" type="button" title="إضافة لاعب جديد" aria-label="إضافة لاعب جديد">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+
+        <form class="add-form" id="addPlayerForm" hidden>
+          <input class="field" id="newPlayerName" placeholder="اسم اللاعب الجديد..." required maxlength="30">
+          <select id="newPlayerRole">
+            <option value="هجوم">هجوم</option>
+            <option value="دفاع">دفاع</option>
+            <option value="وسط">وسط / جوكر</option>
+            <option value="حارس">حارس مرمى</option>
+          </select>
+          <button class="btn gold sm" type="submit"><i class="fa-solid fa-user-plus"></i> إضافة للدكة</button>
+        </form>
+
+        <div class="bench-list" id="benchList"></div>
+        <button class="btn sm" type="button" id="resetSquad"><i class="fa-solid fa-rotate-left"></i> استعادة التشكيلة الأصلية</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

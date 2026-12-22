@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>اختبارات التركيز وسجل في الهدف | فريق 2/2</title>
+</head>
+<body data-page="games">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-bolt"></i> تجهيز قبل الماتش</span>
+    <h1>اختبارات التركيز وسجل في الهدف</h1>
+    <p class="lead">سخّن أعصابك وتركيزك قبل ماتش بكرة الساعة 9:40 وحطّم الرقم القياسي للفصل!</p>
+  </section>
+
+  <section class="section games-grid">
+    <!-- 1) لعبة سجل في الهدف -->
+    <div class="glass game">
+      <h2><i class="fa-solid fa-futbol"></i> سجل في الهدف <span class="best" id="goalBest"></span></h2>
+      <p class="lead">اختر زاوية التصويب وخدع الحارس! عندك 5 تسديدات في كل جولة.</p>
+      <div class="goal-hud">
+        <span id="goalScore">الأهداف: 0</span>
+        <span id="goalShots">المتبقي: 5</span>
+      </div>
+      <div class="goal-stage">
+        <div class="goal-net">
+          <button class="goal-zone" data-zone="0" type="button">يمين</button>
+          <button class="goal-zone" data-zone="1" type="button">وسط</button>
+          <button class="goal-zone" data-zone="2" type="button">يسار</button>
+          <div class="keeper" id="keeper">🧤</div>
+        </div>
+        <div class="ball-spot" id="ballSpot">⚽</div>
+      </div>
+      <p id="goalMsg" style="font-weight:700;min-height:1.6em">اضغط على أي زاوية في المرمى للتصويب!</p>
+      <button class="btn gold sm" id="goalReset" type="button"><i class="fa-solid fa-rotate-right"></i> جولة جديدة</button>
+    </div>
+
+    <!-- 2) اختبار سرعة رد الفعل -->
+    <div class="glass game">
+      <h2><i class="fa-solid fa-stopwatch"></i> سرعة رد الفعل <span class="best" id="reactBest"></span></h2>
+      <p class="lead">اختبار مهم للحارس أنس والمهاجمين! اضغط أول ما اللون يتحول أخضر.</p>
+      <div class="react-box" id="reactBox">اضغط هنا لبدء الاختبار</div>
+      <p id="reactMsg" style="font-weight:700;min-height:1.6em">الهدف: أقل من 300 مللي ثانية.</p>
+    </div>
+
+    <!-- 3) اختبار التركيز البصري 1-9 -->
+    <div class="glass game">
+      <h2><i class="fa-solid fa-eye"></i> اختبار التركيز السريع <span class="best" id="focusBest"></span></h2>
+      <p class="lead">اضغط على الأرقام من 1 إلى 9 بالترتيب بأسرع وقت ممكن لرفع تركيزك في الملعب.</p>
+      <div class="focus-grid" id="focusGrid"></div>
+      <p id="focusMsg" style="font-weight:700;text-align:center;min-height:1.6em">اضغط "ابدأ" لخلط الأرقام.</p>
+      <button class="btn gold sm" id="focusStart" type="button"><i class="fa-solid fa-play"></i> ابدأ التحدي</button>
+    </div>
+
+    <!-- 4) اختبار التكتيك السريع -->
+    <div class="glass game">
+      <h2><i class="fa-solid fa-brain"></i> اختبار التكتيك والذكاء <span class="best" id="quizBest"></span></h2>
+      <p class="lead">أسئلة سريعة عن كرة الخماسي والتمركز الصح في الملعب.</p>
+      <div id="quizBox">
+        <button class="btn gold" id="quizStart" type="button"><i class="fa-solid fa-play"></i> ابدأ الاختبار</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

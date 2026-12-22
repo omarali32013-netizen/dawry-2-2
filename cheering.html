@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>غرفة الملابس والتشجيع | فريق 2/2</title>
+</head>
+<body data-page="cheering">
+<main>
+  <section class="section">
+    <span class="badge"><i class="fa-solid fa-fire"></i> روح الفريق</span>
+    <h1>غرفة الملابس وتشجيع 2/2</h1>
+    <p class="lead">اكتب رسالة حماسية للفريق قبل دوري بكرة ونزّلها كبطاقة PNG عشان تبعتها على جروب الفصل!</p>
+
+    <form class="form glass" id="cheerForm">
+      <label for="cName">اسمك</label>
+      <input class="field" id="cName" placeholder="مثال: عمر علي" required maxlength="35">
+      <label for="cRole">دورك في الفريق</label>
+      <select id="cRole">
+        <option>لاعب أساسي</option>
+        <option>بديل سوبر</option>
+        <option>حارس مرمى</option>
+        <option>كابتن / مدرب</option>
+        <option>مشجع لفصل 2/2</option>
+      </select>
+      <label for="cText">رسالتك الحماسية</label>
+      <textarea class="field" id="cText" rows="3" placeholder="مثال: الكأس لـ 2/2 بإذن الله، تركيز وروح واحدة!" required maxlength="180"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ الرسالة</button>
+        <button class="btn green" type="button" id="cDownload"><i class="fa-solid fa-download"></i> تحميل البطاقة PNG</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="section">
+    <h2>رسائل أبطال 2/2</h2>
+    <div class="grid" id="cheerList"></div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

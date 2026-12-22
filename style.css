@@ -1,0 +1,213 @@
+/* ===== المتغيرات: ستايل الملاعب (نهاري + ليلي) ===== */
+:root{
+  --navy:#0b2538; --pitch:#146c43; --pitch-light:#198754; --gold:#e0a82e;
+  --turq:#0ea5a4; --ink:#12202b; --muted:#4b5d6b;
+  --glass:rgba(255,255,255,.72); --line:rgba(11,37,56,.15);
+  --bgA:#e6f4ee; --bgB:#f7f3e3;
+}
+[data-theme=dark]{
+  --ink:#eaf2f7; --muted:#9fb3c2; --glass:rgba(16,36,52,.65);
+  --line:rgba(255,255,255,.15); --bgA:#071521; --bgB:#0e261f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Cairo","Plus Jakarta Sans",sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:linear-gradient(155deg,var(--bgA),var(--bgB)) fixed}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px}
+
+/* ===== شريط التنقل ===== */
+.navbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 5%;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.25)}
+[data-theme=dark] .navbar{background:rgba(7,21,33,.5)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.brand i{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-links>a{padding:6px 14px;border-radius:10px;font-weight:700}
+.nav-links>a:hover,.nav-links>a.active{background:var(--glass);color:var(--pitch)}
+[data-theme=dark] .nav-links>a.active{color:var(--gold)}
+.tools{display:flex;gap:4px;margin-inline-start:8px}
+.icon-btn{background:none;border:0;width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font-size:1rem}
+.icon-btn:hover,.icon-btn[aria-pressed=true]{background:var(--glass)}
+.nav-toggle{display:none;border:1px solid var(--line)}
+
+/* ===== التخطيط ===== */
+main{max-width:1180px;margin:auto;padding:0 5% 70px}
+.section{padding:42px 0 10px}
+h1,h2{color:var(--pitch)}
+[data-theme=dark] h1,[data-theme=dark] h2{color:var(--gold)}
+h2{font-size:1.75rem;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:10px;border:2px solid var(--pitch);font-weight:700;background:transparent;transition:.2s}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.green{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.btn:hover{transform:translateY(-1px);opacity:.92}
+.btn.sm{padding:6px 12px;font-size:.88rem}
+.badge{display:inline-block;padding:3px 14px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:800;font-size:.9rem;margin-bottom:10px}
+.tag{display:inline-block;font-size:.8rem;padding:2px 12px;border-radius:999px;background:rgba(20,108,67,.16);color:var(--pitch);font-weight:700}
+[data-theme=dark] .tag{background:rgba(224,168,46,.2);color:var(--gold)}
+
+/* ===== القسم التعريفي والعداد التنازلي ===== */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:28px;padding:36px 0 16px}
+.hero h1{font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.3;margin-bottom:10px}
+.hero p{color:var(--muted);margin-bottom:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.countdown-card{padding:24px;text-align:center;border:2px solid var(--gold)}
+.countdown-card h3{font-size:1.2rem;margin-bottom:6px}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.cd-box{padding:12px 6px;border-radius:12px;background:var(--navy);color:#fff}
+.cd-box strong{display:block;font-size:1.9rem;color:var(--gold);line-height:1.2}
+.cd-box span{font-size:.8rem;color:#cfe2ee}
+.cd-note{font-size:.9rem;color:var(--muted);font-weight:700}
+
+/* ===== جدول المباريات ===== */
+.matches-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.match-card{padding:18px;display:flex;flex-direction:column;gap:12px}
+.match-teams{display:flex;align-items:center;justify-content:space-between;font-size:1.25rem;font-weight:800}
+.team-pill{padding:6px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--line)}
+.team-pill.us{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.vs{color:var(--gold);font-weight:800;font-size:1rem}
+.score-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.score-row input{width:54px;text-align:center;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--glass);font-weight:800;font-size:1.1rem}
+.match-meta{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted)}
+
+/* ===== الملعب التفاعلي والتشكيلة ===== */
+.pitch-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.pitch-wrap{padding:16px}
+.tactics-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chipf{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:700;font-size:.9rem}
+.chipf.active{background:var(--pitch);border-color:var(--pitch);color:#fff}
+
+.pitch{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,#167a4c 0 10%,#1b8a56 10% 20%);
+  border:3px solid #fff;box-shadow:inset 0 0 35px rgba(0,0,0,.25);
+}
+/* خطوط الملعب */
+.pitch::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.75)}
+.pitch::after{content:"";position:absolute;top:50%;left:50%;width:90px;height:90px;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.75);border-radius:50%}
+.box-l,.box-r{position:absolute;top:24%;height:52%;width:14%;border:2px solid rgba(255,255,255,.75)}
+.box-l{left:-2px;border-left:0}.box-r{right:-2px;border-right:0}
+
+.player-node{
+  position:absolute;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;z-index:5;transition:left .45s ease, top .45s ease, transform .2s;
+  background:none;border:0;
+}
+.player-node:hover{transform:translate(-50%,-50%) scale(1.08)}
+.player-circle{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--navy);color:#fff;border:3px solid var(--gold);font-weight:800;font-size:.95rem;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.player-node.gk .player-circle{background:#d97706;border-color:#fff}
+.player-node.selected .player-circle{box-shadow:0 0 0 5px rgba(224,168,46,.7);transform:scale(1.1)}
+.player-label{
+  background:rgba(11,37,56,.88);color:#fff;padding:2px 9px;border-radius:8px;
+  font-size:.78rem;font-weight:700;white-space:nowrap;
+}
+.tactic-info{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--glass);font-size:.92rem}
+
+/* الدكة وإضافة اللاعبين */
+.bench-panel{padding:18px;display:flex;flex-direction:column;gap:14px}
+.bench-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.add-btn{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--navy);border:0;font-size:1.2rem;display:grid;place-items:center;font-weight:800}
+.bench-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+.bench-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:.2s;
+}
+.bench-item:hover,.bench-item.selected{border-color:var(--gold);background:rgba(224,168,46,.16)}
+.bench-item .p-info{display:flex;align-items:center;gap:8px;font-weight:700}
+.bench-item .del-p{background:none;border:0;color:#d64545;padding:4px 8px;border-radius:6px}
+.add-form{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--glass);border:1px dashed var(--gold)}
+.add-form[hidden]{display:none}
+.field,select{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--glass)}
+
+/* ===== الألعاب واختبارات التركيز ===== */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.game{padding:20px;display:flex;flex-direction:column;gap:12px}
+.best{font-size:.88rem;color:var(--turq);font-weight:700;margin-inline-start:8px}
+
+/* لعبة سجل في الهدف */
+.goal-stage{
+  position:relative;width:100%;height:260px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(#125e3b,#1b8a56);border:2px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;padding:14px;
+}
+.goal-net{
+  width:84%;height:96px;margin:0 auto;border:4px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 8px,transparent 8px 16px);
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);
+}
+.goal-zone{background:none;border:1px dashed rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-weight:700;font-size:.85rem;transition:.2s}
+.goal-zone:hover{background:rgba(224,168,46,.35)}
+.keeper{
+  position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  font-size:2rem;transition:left .32s ease;pointer-events:none;
+}
+.ball-spot{text-align:center;font-size:2rem;transition:transform .35s ease}
+.goal-hud{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem}
+
+/* اختبار سرعة رد الفعل */
+.react-box{
+  height:170px;border-radius:14px;display:grid;place-items:center;text-align:center;
+  font-size:1.25rem;font-weight:800;cursor:pointer;user-select:none;
+  background:var(--navy);color:#fff;transition:background .15s;padding:14px;
+}
+.react-box.wait{background:#b91c1c}
+.react-box.go{background:#15803d}
+
+/* اختبار التركيز (الأرقام السريعة) */
+.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:auto}
+.f-cell{
+  aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--glass);
+  font-size:1.35rem;font-weight:800;display:grid;place-items:center;
+}
+.f-cell.done{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.f-cell.wrong{background:#c83c3c;color:#fff}
+
+/* اختبار التكتيك */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--glass);text-align:start;font-weight:600}
+.opt.ok{background:rgba(20,108,67,.3);border-color:var(--pitch)}
+.opt.bad{background:rgba(200,60,60,.28);border-color:#c83c3c}
+
+/* ===== غرفة التشجيع وبطاقة PNG ===== */
+.form{display:grid;gap:12px;padding:20px}
+.form label{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cheer-card{padding:16px;display:flex;flex-direction:column;gap:8px}
+
+/* ===== المدرب الذكي ===== */
+.fab{position:fixed;bottom:20px;left:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--gold);color:var(--navy);border:0;border-radius:999px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.chat{position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(380px,100%);display:flex;flex-direction:column;background:var(--bgA);border-inline-end:1px solid var(--line);box-shadow:8px 0 28px rgba(0,0,0,.2);transform:translateX(-105%);visibility:hidden;transition:transform .3s,visibility .3s}
+.chat.open{transform:none;visibility:visible}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--navy);color:#fff}
+.chat-head .icon-btn{margin-inline-start:auto;color:#fff}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 14px;border-radius:14px;white-space:pre-line}
+.msg.bot{align-self:flex-start;background:var(--glass);border:1px solid var(--line)}
+.msg.user{align-self:flex-end;background:var(--pitch);color:#fff}
+.chips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;border-top:1px solid var(--line)}
+.chip{flex:none;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:.84rem}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.send{width:42px;height:42px;border-radius:50%;border:0;background:var(--pitch);color:#fff}
+
+.footer{text-align:center;padding:24px 5%;color:var(--muted);border-top:1px solid var(--line);font-size:.92rem}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:120;padding:10px 20px;font-weight:700;background:var(--navy);color:#fff;border-radius:999px}
+
+@media(max-width:860px){
+  .hero,.pitch-layout{grid-template-columns:1fr}
+  .nav-toggle{display:grid}
+  .nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}
+  .nav-links.open{display:flex}
+  .fab span{display:none}.fab{padding:15px}
+}
